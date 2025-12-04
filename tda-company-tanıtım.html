@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TDA Company – Sinematik Tanıtım</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background: black;
+        font-family: "Arial", sans-serif;
+        color: white;
+    }
+
+    /* Açılış kararması */
+    #blackout {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: black;
+        z-index: 999;
+        animation: fadeOut 2.5s ease forwards;
+    }
+
+    @keyframes fadeOut {
+        0% { opacity: 1; }
+        70% { opacity: 1; }
+        100% { opacity: 0; }
+    }
+
+    /* Sola doğru akan sis */
+    .fog {
+        position: fixed;
+        top: 0; left: 0;
+        width: 200%;
+        height: 100%;
+        background: url('https://i.imgur.com/3fJQ2gK.png'); 
+        background-size: cover;
+        opacity: 0.25;
+        animation: fogMove 25s linear infinite;
+        filter: blur(8px);
+        z-index: 1;
+    }
+
+    @keyframes fogMove {
+        from { transform: translateX(0); }
+        to { transform: translateX(-50%); }
+    }
+
+    /* Ana içerik */
+    .content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        margin-top: 160px;
+    }
+
+    /* Harf harf çıkma */
+    .letter {
+        opacity: 0;
+        display: inline-block;
+        font-size: 55px;
+        font-weight: bold;
+        color: #ff1a1a;
+        text-shadow: 0 0 20px #ff1a1a;
+        animation: appear 0.07s forwards ease-out;
+    }
+
+    @keyframes appear {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Alt metin */
+    .subtitle {
+        font-size: 22px;
+        margin-top: 30px;
+        opacity: 0;
+        animation: fadeIn 2s forwards ease-out;
+        animation-delay: 3s;
+    }
+
+    @keyframes fadeIn {
+        to { opacity: 1; }
+    }
+
+    /* YouTube box */
+    .video-box {
+        margin-top: 60px;
+        display: flex;
+        justify-content: center;
+        opacity: 0;
+        animation: fadeIn 2s forwards ease-out;
+        animation-delay: 4.5s;
+    }
+
+    iframe {
+        width: 90%;
+        max-width: 830px;
+        height: 420px;
+        border: 2px solid #ff1a1a;
+        border-radius: 12px;
+        box-shadow: 0 0 35px #ff1a1a88;
+    }
+
+    /* Lazer çizgisi */
+    .laser {
+        width: 0;
+        height: 4px;
+        background: linear-gradient(90deg, transparent, red, transparent);
+        margin: 80px auto;
+        opacity: 0;
+        animation: laserAnim 2s ease-out forwards;
+        animation-delay: 6.5s;
+    }
+
+    @keyframes laserAnim {
+        0% { width: 0; opacity: 0; }
+        40% { width: 90%; opacity: 1; }
+        100% { width: 0; opacity: 0; }
+    }
+
+    /* Final yazısı */
+    .ending {
+        font-size: 40px;
+        font-weight: bold;
+        text-shadow: 0 0 20px #ff1a1a;
+        opacity: 0;
+        margin-top: 40px;
+        animation: fadeIn 2s forwards;
+        animation-delay: 8s;
+    }
+</style>
+</head>
+
+<body>
+
+<div id="blackout"></div>
+<audio id="whoosh" src="https://www.zapsplat.com/wp-content/uploads/2015/sound-effects-61905/zapsplat_whoosh_fast_003_61715.mp3" preload="auto"></audio>
+
+<div class="fog"></div>
+
+<div class="content" id="slogan"></div>
+
+<div class="subtitle">
+    Dijital inovasyon. Oyun geliştirme. Gücün yeni adı.
+</div>
+
+<div class="video-box">
+    <iframe src="https://www.youtube.com/embed?listType=user_uploads&list=tdacompanyofficial" allowfullscreen></iframe>
+</div>
+
+<div class="laser"></div>
+
+<div class="ending">Bu sadece başlangıç.</div>
+
+<script>
+    /* Harf harf çıkan slogan */
+    const text = "TDA COMPANY GELECEĞİ KODLUYOR";
+    const container = document.getElementById("slogan");
+
+    let delay = 0;
+    text.split("").forEach(letter => {
+        const span = document.createElement("span");
+        span.className = "letter";
+        span.style.animationDelay = delay + "s";
+        span.textContent = letter;
+        container.appendChild(span);
+        delay += 0.07;
+    });
+
+    /* Whoosh sesi açılışta oynatılır */
+    window.addEventListener("load", () => {
+        const audio = document.getElementById("whoosh");
+        audio.volume = 0.4;
+        audio.play();
+    });
+</script>
+
+</body>
+</html>
